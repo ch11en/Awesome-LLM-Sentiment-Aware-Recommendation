@@ -1,20 +1,53 @@
 # Reading the evaluation audit
 
-[Back to the papers](README.md) · [Catalog](catalog.csv) · [Download S1](S1.zip?raw=true)
-
-The archive contains a plain-text guide and a nine-sheet workbook, `Literature_Search_and_Evaluation_Audit.xlsx`. It preserves the review's screening decisions and evidence annotations. It omits third-party abstracts, PDFs, raw exports and screenshots.
+[Back to the papers](README.md) · [Filter the catalog](catalog.csv) · [Download S1](S1.zip?raw=true)
 
 ## Reconstruct the study set
 
-1. Open **Search_Queries** for the database-specific fields, dates and filters. Searches ran on 27 December 2026 for studies through 31 October 2026.
-2. Follow **PRISMA_Summary** from 2,453 retrieved records to **Screening_1953**. The 1,953 entries represent 1,952 distinct records. The two entries for the remaining duplicate (S1397 and S1893) were both excluded.
-3. Check **FullText_234** for the 234 reports sought, 16 unavailable reports and 218 assessed reports. The initial selection yielded 36 core studies.
-4. Trace eight additions from reassessment in **W1_SecondPass_Reaudit** and the screening decisions, then 14 additions in **Supplementary_Search_Trace**. The final core contains 36 + 8 + 14 = 58 studies.
-5. Filter **Core58_Plus_Boundary** to `Group = Core`. Consult **Coding_Guidelines** for definitions and **Sensitivity_Analysis** for subgroup totals. The eight boundary studies are retained as examples of exclusion decisions.
+The public archive includes a guide and an 11-sheet workbook. The review covers studies through 31 October 2026. The searches ran on 27 and 30 December 2026.
+
+| Stage | Records | Where to look |
+| --- | ---: | --- |
+| Records retrieved from six databases | 2,486 | Search_Queries and PRISMA_Summary |
+| Screened after 518 duplicates were removed | 1,968 | Screening_1968 |
+| Full texts sought | 237 | FullText_237 |
+| Full texts assessed after 16 could not be retrieved | 221 | FullText_237 |
+| Included after 183 exclusions | 38 | FullText_237 |
+| Added after reassessment of database records | 8 | W1_SecondPass_Reaudit and screening decisions |
+| Added through supplementary searches | 14 | Supplementary_Search_Trace |
+| Core studies | 60 | Core60_Plus_Boundary, Group = Core |
+
+The 38 include **SIP-Rec** (BS-057, S404) and **SemAlignRec** (BS-115, S389), recovered in the 120-record blind screen. Count them once. The eight adjacent studies in §3.6 are a separate group. See `W2_Blind_Screening_120` for adjudications and `W1_Cohen_Kappa_Audit` for the 24-paper coding check. For final totals, use `PRISMA_Summary`. Historical search notes describe earlier passes.
+
+## Match a paper to the survey
+
+The catalog follows §§3.2–3.6 in reading order. `Reference` gives the citation number. `Family` follows the mechanism groups in the prose. `SecondaryRole`, `Datasets`, `Task` and `Evaluation` follow Tables 4–7. The remaining audit fields come from the workbook. `S1Method` preserves the original method label for lookup.
+
+Three secondary labels differ between the published index and the coding log. The primary roles and all study counts agree.
+
+| Ref. | Method | Primary role | Secondary role in Tables 6–7 | S1SecondaryRole |
+| ---: | --- | --- | --- | --- |
+| 109 | EmotionAware-MultiAgent | Inference | Explanation | None |
+| 122 | LLM-SRR | Explanation | Extraction | None |
+| 124 | XRec | Explanation | Representation | None |
+
+## Cross-check Tables 8 and 10
+
+Filter the catalog to `Group = Core` before counting. The two new representation studies are descriptive (C). PT-Aspect is structured (B) in the revised coding.
+
+| Measure | Count | How to check |
+| --- | ---: | --- |
+| Affective depth | 30 A / 8 B / 22 C | Group by Level |
+| Invocation mode | 24 offline / 29 hybrid / 7 online | Group by Mode |
+| Joint target-review and preprocessing isolation | 13 of 59 applicable | TargetPreprocSafe = Yes, excluding item-only evidence |
+| Direct extraction validation | 12 of 57 applicable | ExtractionValidation = Yes |
+| Explanation grounding | 9 direct, 2 lexical, 10 proxy among 34 applicable | Group by Grounding, excluding NA |
+| Cost reporting | 28 of 60 | CostReported = Yes |
+| Code reporting | 25 of 60 | CodeReportedInS1 = Yes |
 
 ## Test a claim about sentiment
 
-Of the 58 core papers, 30 encode explicit affect from text (A), seven model structured or rating-derived signals (B), and 21 use descriptive text (C). Only the 30 level A papers receive polarity evidence tiers. A tier measures how narrowly an experiment isolates a variable. It does not measure the magnitude of a gain or the overall quality of a paper.
+Only the 30 level A studies receive polarity evidence tiers. The tier describes how narrowly an intervention isolates the contribution of affect. It does not measure the magnitude of a gain.
 
 | Tier | What changes in the experiment? | Studies | Ranking subset |
 | --- | --- | ---: | ---: |
